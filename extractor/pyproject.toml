@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piping-core-h2-extract"
+version = "0.1.0rc3"
+description = "Local extraction and regeneration tools for piping-core-h2"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "piping-core-h2==0.1.0rc3",
+    "pdfplumber==0.11.9",
+    "pypdf==6.21.4",
+    "pypdfium2==5.13.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["extraction"]
+include-package-data = false

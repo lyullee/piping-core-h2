@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piping-core-h2"
+version = "0.1.0rc3"
+description = "Exact, caller-supplied piping calculations for hydrogen engineering workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["piping_core_h2", "b3112"]
+include-package-data = false

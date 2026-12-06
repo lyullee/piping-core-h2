@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the exact piping-core-h2 version used in your work."
+type: software
+title: piping-core-h2
+version: 0.1.0rc3
+license: MIT
+authors:
+  - name: piping-core-h2 contributors
+abstract: "Python calculations, a local Snapshot runtime, and optional extraction tools for hydrogen piping workflows."
+keywords:
+  - piping engineering
+  - hydrogen
+  - reproducible research
