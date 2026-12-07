@@ -16,6 +16,7 @@ extractor regenerates a local candidate from reviewed reference inputs.
 | Core runtime dependencies | Python standard library |
 | Software license | MIT |
 | Release files, checksums and verification | [GitHub v0.1.0rc3](https://github.com/lyullee/piping-core-h2/releases/tag/v0.1.0rc3) |
+| Versioned software archive | [Zenodo DOI 10.5281/zenodo.24912200](https://doi.org/10.5281/zenodo.24912200) |
 
 ## Contents
 
@@ -213,5 +214,5 @@ tagged source, run `python tools/check_public_boundary.py` and
 Use the applicable terms for ASME source material and local reference data.
 See [NOTICE](NOTICE) and [ASME's permissions information](https://www.asme.org/codes-standards/find-codes-standards/use-of-asme-copyrighted-information).
 
-Use [CITATION.cff](CITATION.cff) and cite the exact version used. Engineering
+Use [CITATION.cff](CITATION.cff) and cite the [versioned DOI](https://doi.org/10.5281/zenodo.24912200). Engineering
 application requires review of the design, inputs and applicable edition.

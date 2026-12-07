@@ -3,6 +3,10 @@
   "project": "piping-core-h2",
   "version": "0.1.0rc3",
   "files": {
+    ".github/workflows/publish.yml": {
+      "sha256": "75a9333c22208a1e7615c9b72dbabc0ebe2fd5603d10ca297418b2ab000ccf57",
+      "bytes": 2173
+    },
     ".gitignore": {
       "sha256": "a9e582413f7e2bc6b379d8bbda9afc29f2e8288998491fcdad42f635279c6986",
       "bytes": 220
@@ -20,8 +24,8 @@
       "bytes": 734
     },
     "README.md": {
-      "sha256": "544593dc069e85873a5ab0ed678b1afcf2374107c80404d3c422a591bb9fc25d",
-      "bytes": 9635
+      "sha256": "48d4b178daa4cc34c68badb49cec10edfbc10d3659cb671e3df0c8a131b293a5",
+      "bytes": 9784
     },
     "RELEASE_NOTES.md": {
       "sha256": "bb3c9e93c062cffc87ee79f6edf619cfd8bb31001ef565422fe1adb5d605af08",
