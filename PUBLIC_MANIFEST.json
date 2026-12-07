@@ -4,8 +4,8 @@
   "version": "0.1.0rc3",
   "files": {
     ".github/workflows/publish.yml": {
-      "sha256": "75a9333c22208a1e7615c9b72dbabc0ebe2fd5603d10ca297418b2ab000ccf57",
-      "bytes": 2173
+      "sha256": "455569a7fa7d335b0707a639827b03f4b11302244c00e379f85da17561c7b40a",
+      "bytes": 2528
     },
     ".gitignore": {
       "sha256": "a9e582413f7e2bc6b379d8bbda9afc29f2e8288998491fcdad42f635279c6986",

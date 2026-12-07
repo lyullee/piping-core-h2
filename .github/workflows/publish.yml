@@ -14,16 +14,27 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: pypi
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: piping-core-h2
+            environment: pypi
+          - project: piping-core-h2-extract
+            environment: pypi-extract
+    environment: ${{ matrix.environment }}
     permissions:
       id-token: write
     steps:
-      - name: Fetch and validate the two released wheels
+      - name: Fetch and validate the released wheel
+        env:
+          PUBLISH_PROJECT: ${{ matrix.project }}
         shell: bash
         run: |
           python3 - <<'PY'
           from email.parser import BytesParser
           from hashlib import sha256
+          import os
           from pathlib import Path
           from urllib.request import urlopen
           from zipfile import ZipFile
@@ -32,19 +43,20 @@ jobs:
           expected = [('piping-core-h2', 'piping_core_h2-0.1.0rc3-py3-none-any.whl', 'a5103a55bbcd9b8306d0f69513b6d9c5126fcc45965fd486373bd2b784ca4841'), ('piping-core-h2-extract', 'piping_core_h2_extract-0.1.0rc3-py3-none-any.whl', 'a467d3d4b62f6b92295ed1bfdd08f3da27b1c8f029b7aae98746f9a3976c0784')]
           destination = Path("dist")
           destination.mkdir()
-          for package, filename, digest in expected:
-              with urlopen(f"{release}/{filename}", timeout=45) as response:
-                  contents = response.read(2 * 1024 * 1024)
-              if sha256(contents).hexdigest() != digest:
-                  raise ValueError(f"Unexpected SHA-256 for {filename}")
-              wheel = destination / filename
-              wheel.write_bytes(contents)
-              with ZipFile(wheel) as archive:
-                  [metadata] = [name for name in archive.namelist() if name.endswith(".dist-info/METADATA")]
-                  fields = BytesParser().parsebytes(archive.read(metadata))
-              if (fields["Name"], fields["Version"], fields["License-Expression"]) != (package, "0.1.0rc3", "MIT"):
-                  raise ValueError(f"Unexpected metadata for {filename}")
-              print(f"Verified {filename}")
+          [selected] = [item for item in expected if item[0] == os.environ['PUBLISH_PROJECT']]
+          package, filename, digest = selected
+          with urlopen(f"{release}/{filename}", timeout=45) as response:
+              contents = response.read(2 * 1024 * 1024)
+          if sha256(contents).hexdigest() != digest:
+              raise ValueError(f"Unexpected SHA-256 for {filename}")
+          wheel = destination / filename
+          wheel.write_bytes(contents)
+          with ZipFile(wheel) as archive:
+              [metadata] = [name for name in archive.namelist() if name.endswith(".dist-info/METADATA")]
+              fields = BytesParser().parsebytes(archive.read(metadata))
+          if (fields["Name"], fields["Version"], fields["License-Expression"]) != (package, "0.1.0rc3", "MIT"):
+              raise ValueError(f"Unexpected metadata for {filename}")
+          print(f"Verified {filename}")
           PY
       - name: Publish wheels with Trusted Publishing
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
