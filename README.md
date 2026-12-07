@@ -1,23 +1,56 @@
 # piping-core-h2
 
-`piping-core-h2` is a Python toolkit for calculations used in hydrogen piping
-workflows. The core package provides standalone calculations and the full local
-Snapshot runtime. An optional extractor builds a Snapshot candidate from
-separately supplied reference inputs.
+**Python calculations and traceable local Snapshot workflows for hydrogen piping.**
 
-## Install
+Use the standalone pressure, stress and thermal calculations in Python
+scripts or notebooks. Connect a separately supplied B31.12-2014 Snapshot
+for catalog queries, rule wrappers and typed execution records. The optional
+extractor regenerates a local candidate from reviewed reference inputs.
 
-Python 3.12 or newer is required. Builds and installation were checked on
-CPython 3.12 on Windows.
+| Item | Release 0.1.0rc3 |
+| --- | --- |
+| Core package and import | `piping-core-h2` / `piping_core_h2` |
+| Snapshot runtime import | `b3112` |
+| Optional extractor and import | `piping-core-h2-extract` / `extraction` |
+| Python | 3.12 or newer |
+| Core runtime dependencies | Python standard library |
+| Software license | MIT |
+| Release files, checksums and verification | [GitHub v0.1.0rc3](https://github.com/lyullee/piping-core-h2/releases/tag/v0.1.0rc3) |
 
-```powershell
-python -m pip install .\dist\piping_core_h2-0.1.0rc3-py3-none-any.whl
+## Contents
+
+- [Installation](#installation)
+- [First calculation without reference data](#first-calculation-without-reference-data)
+- [Open a local Snapshot](#open-a-local-snapshot)
+- [Regenerate a local Snapshot](#regenerate-a-local-snapshot)
+- [API and reproducibility](#api-and-reproducibility)
+- [Verification](#verification)
+- [License and citation](#license-and-citation)
+
+## Installation
+
+Create an isolated Python environment and install the core wheel from the
+[GitHub release](https://github.com/lyullee/piping-core-h2/releases/tag/v0.1.0rc3).
+Check the wheel digest against the release's `SHA256SUMS`.
+
+```console
+python -m venv .venv
 ```
 
-From the extracted source folder, run `python -m pip install .`.
-The installed package has no third-party runtime dependencies.
+Activate it with `source .venv/bin/activate` on Linux or macOS, or
+`./.venv/Scripts/Activate.ps1` in Windows PowerShell. From the directory
+containing the downloaded wheel, run:
 
-## Calculate with synthetic inputs
+```console
+python -m pip install ./piping_core_h2-0.1.0rc3-py3-none-any.whl
+python -c "import piping_core_h2; from importlib.metadata import version; print(version('piping-core-h2')); print(piping_core_h2.__file__)"
+```
+
+For a source install, unpack the release ZIP and run
+`python -m pip install .` from the source directory. The optional PDF
+extractor is installed separately.
+
+## First calculation without reference data
 
 Use one length unit throughout and use the same stress unit for pressure and
 strength. Resolve the governing factors separately for the intended use.
@@ -41,7 +74,7 @@ The example calculates formula pressure and pressure-only wall thickness.
 The factors are synthetic. Project checks for material, tests, allowances,
 fabrication, and operation require their own inputs and review.
 
-## Connect external property data
+### Supply thermal properties
 
 Implement `PropertyProvider.at(material, temperature, unit)`.
 Return a `PropertyPoint(cumulative_strain, elastic_modulus, source)` from
@@ -64,7 +97,7 @@ result = thermal_inputs(design, ExampleProperties())
 assert result.stress_range_displacement == D("1")  # mm
 ```
 
-## Open the full Snapshot
+## Open a local Snapshot
 
 The core wheel also installs the `b3112` runtime, including the Snapshot,
 rule wrappers, catalog queries and typed execution reports. Provide these
@@ -98,12 +131,12 @@ For direct `b3112` framework imports, first set
 digest. The Snapshot checks the supplied release identity and opens its
 databases read-only. Keep the identity record from a verified release.
 
-## Regenerate a local candidate
+## Regenerate a local Snapshot
 
-Install both wheels in the same environment:
+Install both downloaded wheels in the same environment.
 
 ```powershell
-python -m pip install .\dist\piping_core_h2-0.1.0rc3-py3-none-any.whl .\dist\piping_core_h2_extract-0.1.0rc3-py3-none-any.whl
+python -m pip install .\piping_core_h2-0.1.0rc3-py3-none-any.whl .\piping_core_h2_extract-0.1.0rc3-py3-none-any.whl
 python -m extraction.installed_rebuild --help
 ```
 
@@ -156,13 +189,29 @@ installation for an exact parameter sweep. Change the list of trial walls to
 study another case. The JSON includes the package version, exact numeric inputs,
 input digest, and results.
 
-## Develop and verify
+## Verification
 
-Run `python -m pip install -e .`, then
-`python -m unittest discover -s tests -v`. For release builds, run
-`python tools/check_public_boundary.py` and `python tools/build_release.py`
-using an environment with setuptools and wheel installed. The release
-verification record reports checks performed on this candidate.
+The rc3 release was verified on Windows with CPython 3.12. Both installation
+paths passed the standalone tests. The local Snapshot was opened with its
+pinned data pack, 1,099 catalog links were checked, and 21 execution records
+completed a typed SQLite round trip. The extractor completed the full
+pipeline from the licensed PDF and from verified staging. Both paths reproduced
+136 output files and the established catalog and staging digests.
 
-Use [CITATION.cff](CITATION.cff) to identify the version in citations.
-See [LICENSE](LICENSE) and [NOTICE](NOTICE) for the software and data terms.
+The [release verification record](https://github.com/lyullee/piping-core-h2/releases/download/v0.1.0rc3/VERIFICATION.json)
+gives the checks and scope. Use the `v0.1.0rc3` tag for the source corresponding
+to the published wheels.
+
+For local development, run `python -m pip install -e .` and
+`python -m unittest discover -s tests -v`. To rebuild the release from its
+tagged source, run `python tools/check_public_boundary.py` and
+`python tools/build_release.py` in an environment with setuptools and wheel.
+
+## License and citation
+
+[MIT](LICENSE) covers the project software and its own documentation.
+Use the applicable terms for ASME source material and local reference data.
+See [NOTICE](NOTICE) and [ASME's permissions information](https://www.asme.org/codes-standards/find-codes-standards/use-of-asme-copyrighted-information).
+
+Use [CITATION.cff](CITATION.cff) and cite the exact version used. Engineering
+application requires review of the design, inputs and applicable edition.
