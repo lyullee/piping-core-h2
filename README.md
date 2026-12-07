@@ -15,6 +15,7 @@ extractor regenerates a local candidate from reviewed reference inputs.
 | Python | 3.12 or newer |
 | Core runtime dependencies | Python standard library |
 | Software license | MIT |
+| Packages on PyPI | [Core](https://pypi.org/project/piping-core-h2/0.1.0rc3/) · [Extractor](https://pypi.org/project/piping-core-h2-extract/0.1.0rc3/) |
 | Release files, checksums and verification | [GitHub v0.1.0rc3](https://github.com/lyullee/piping-core-h2/releases/tag/v0.1.0rc3) |
 | Versioned software archive | [Zenodo DOI 10.5281/zenodo.24912200](https://doi.org/10.5281/zenodo.24912200) |
 
@@ -30,17 +31,23 @@ extractor regenerates a local candidate from reviewed reference inputs.
 
 ## Installation
 
-Create an isolated Python environment and install the core wheel from the
-[GitHub release](https://github.com/lyullee/piping-core-h2/releases/tag/v0.1.0rc3).
-Check the wheel digest against the release's `SHA256SUMS`.
+Create an isolated Python environment before installing the packages.
 
 ```console
 python -m venv .venv
 ```
 
 Activate it with `source .venv/bin/activate` on Linux or macOS, or
-`./.venv/Scripts/Activate.ps1` in Windows PowerShell. From the directory
-containing the downloaded wheel, run:
+`./.venv/Scripts/Activate.ps1` in Windows PowerShell. Install the pre-release by pinning its version.
+
+```console
+python -m pip install piping-core-h2==0.1.0rc3
+```
+
+For a wheel install, download the core wheel from the
+[GitHub release](https://github.com/lyullee/piping-core-h2/releases/tag/v0.1.0rc3)
+and compare its digest with `SHA256SUMS`. Run the following from the directory
+containing the wheel.
 
 ```console
 python -m pip install ./piping_core_h2-0.1.0rc3-py3-none-any.whl
@@ -134,7 +141,14 @@ databases read-only. Keep the identity record from a verified release.
 
 ## Regenerate a local Snapshot
 
-Install both downloaded wheels in the same environment.
+Install the core and extractor in the same environment.
+
+```console
+python -m pip install piping-core-h2==0.1.0rc3 piping-core-h2-extract==0.1.0rc3
+```
+
+To install the two downloaded GitHub wheels, run the following from the
+directory containing them.
 
 ```powershell
 python -m pip install .\piping_core_h2-0.1.0rc3-py3-none-any.whl .\piping_core_h2_extract-0.1.0rc3-py3-none-any.whl
